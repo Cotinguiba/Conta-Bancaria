@@ -1,0 +1,76 @@
+public class contaBancaria {
+
+    // Atributos
+
+    private String titular;
+    private float saldo;
+    private float limite;
+    private double sacar;
+    private double depositar;
+
+    public String getTitular(){
+      return titular;
+    }
+
+    public void setTitular(String titular){
+        this.titular = titular;
+    }
+
+    public float getSaldo(){
+        return saldo;
+
+    }
+    public double getDepositar(){
+        return depositar;
+    }
+
+    public void setDepositar(double depositar){
+        if (depositar > 0){
+            this.saldo += depositar;
+            this.depositar = depositar;
+            IO.println("Deposito concluído!");
+        }else {
+            IO.println("Infelizmente não foi possivel efetuar o deposito!");
+        }
+
+    }
+
+    public double getSacar(){
+        return sacar;
+    }
+
+    public void setSacar(double sacar) {
+
+        if (sacar <= saldo) {
+
+            saldo -= sacar;
+            IO.println("Saque realizado com sucesso!");
+
+        } else if (sacar <= saldo + limite) {
+
+            double valorLimite = sacar - saldo;
+
+            saldo = 0;
+            limite -= valorLimite;
+
+            IO.println("Saque realizado utilizando o limite!");
+
+        } else {
+
+            IO.println("Saldo e limite insuficientes!");
+
+        }
+    }
+
+    public float getLimite(){
+        return limite;
+    }
+
+    public void setLimite(float limite){
+        this.limite = limite;
+    }
+
+
+
+
+}
